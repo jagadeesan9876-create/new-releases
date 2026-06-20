@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewReleases — Movies & Series Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Ambient background -->
+        <div class="ambient-bg">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-inner">
+                    <a href="/" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="logo-text">NewReleases</span>
+                    </a>
+                    <nav class="nav" id="typeNav">
+                        <button class="nav-pill active" data-filter="all">
+                            <i class="fas fa-th-large"></i> All
+                        </button>
+                        <button class="nav-pill" data-filter="movie">
+                            <i class="fas fa-film"></i> Movies
+                        </button>
+                        <button class="nav-pill" data-filter="series">
+                            <i class="fas fa-tv"></i> Series
+                        </button>
+                    </nav>
+                    <div class="header-meta">
+                        <div class="live-badge">
+                            <span class="live-dot"></span>
+                            <span id="headerDateLabel">This Week</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Spotlight -->
+        <section class="hero-spotlight" id="heroSpotlight">
+            <div class="hero-backdrop" id="heroBackdrop"></div>
+            <div class="hero-gradient"></div>
+            <div class="container hero-content">
+                <div class="hero-badge" id="heroBadge"></div>
+                <h1 class="hero-title" id="heroTitle">Loading releases...</h1>
+                <p class="hero-desc" id="heroDesc">Fetching the latest data</p>
+                <div class="hero-meta" id="heroMeta"></div>
+            </div>
+            <div class="hero-nav" id="heroNav"></div>
+        </section>
+
+        <!-- Time Period Navigation -->
+        <section class="time-nav-section">
+            <div class="container">
+                <div class="time-nav" id="timeNav">
+                    <button class="time-btn" data-period="last-month">
+                        <i class="fas fa-history"></i> Last Month
+                    </button>
+                    <button class="time-btn" data-period="last-week">
+                        <i class="fas fa-backward"></i> Last Week
+                    </button>
+                    <button class="time-btn active" data-period="this-week">
+                        <i class="fas fa-calendar-day"></i> This Week
+                    </button>
+                    <button class="time-btn" data-period="next-week">
+                        <i class="fas fa-forward"></i> Next Week
+                    </button>
+                    <button class="time-btn" data-period="this-month">
+                        <i class="fas fa-calendar"></i> This Month
+                    </button>
+                    <button class="time-btn" data-period="upcoming">
+                        <i class="fas fa-rocket"></i> Upcoming (90 days)
+                    </button>
+                </div>
+                <p class="time-range-label" id="timeRangeLabel"></p>
+            </div>
+        </section>
+
+        <!-- Filters Bar -->
+        <section class="filters-bar">
+            <div class="container">
+                <div class="filters-inner">
+                    <div class="filter-group" id="langFilters">
+                        <button class="chip active" data-lang="all">All Languages</button>
+                        <button class="chip" data-lang="english">🇺🇸 English</button>
+                        <button class="chip" data-lang="hindi">🇮🇳 Hindi</button>
+                        <button class="chip" data-lang="tamil">Tamil</button>
+                        <button class="chip" data-lang="telugu">Telugu</button>
+                        <button class="chip" data-lang="malayalam">Malayalam</button>
+                        <button class="chip" data-lang="kannada">Kannada</button>
+                        <button class="chip" data-lang="marathi">Marathi</button>
+                        <button class="chip" data-lang="bengali">Bengali</button>
+                    </div>
+                    <div class="results-count" id="resultsCount"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Grid -->
+        <main class="main">
+            <div class="container">
+                <div class="grid" id="contentGrid"></div>
+                <div class="empty-state" id="emptyState" style="display:none">
+                    <div class="empty-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>No releases found</h3>
+                    <p>Try adjusting your filters or time period</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-inner">
+                    <p>© 2026 NewReleases. Data from <a href="https://www.themoviedb.org" target="_blank" style="color:#7c3aed;">TMDB</a> & <a href="https://www.justwatch.com" target="_blank" style="color:#7c3aed;">JustWatch</a>. OTT info for India region.</p>
+                    <p style="margin-top:4px;font-size:0.75rem;opacity:0.5;">Ratings are from TMDB community. Platform availability verified via JustWatch partnership.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
